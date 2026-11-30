@@ -7,6 +7,14 @@ class TeacherService {
         const { fullname, phone, password, experience, job, 
             site, description, facebook, telegram, 
             linkedIn, instagram, gitHub} = req.body
+        const excistPhone = await pool.query('select * from teachers where phone=$1', [phone])
+        if (excistPhone.rows.length) {
+            return {
+                status: 409,
+                message: 'Already registered with this phone!'
+            }
+        }
+        
         const hashPassword = await argon.hash(password)
         await pool.query('insert into teachers(fullname, phone, password, experience, job, site, description, facebook, telegram, linked_in, instagram, git_hub) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)', [fullname, phone, hashPassword, experience, job, site, description, facebook, telegram, linkedIn, instagram, gitHub])
         return {
@@ -34,7 +42,8 @@ class TeacherService {
 
     async updateTeacher(req) {
         const { id } = req.params
-        const {fullname, phone, password,photo, experience, 
+        const { photo } = req.files
+        const { fullname, phone, password, experience, 
             job, site, description, facebook, telegram, 
             linkedIn, instagram, gitHub } = req.body || {}
         let photoName

@@ -1,6 +1,9 @@
 import { adminScheme } from "../utils/admins-validation.js";
 import { checkFile } from "../utils/admins-validation.js";
 import { teacherScheme } from "../utils/teachers-validation.js";
+import { assistentDataSchema, assistentSchema } from "../utils/assistents-validation.js";
+import { categorySchema } from "../utils/categories.js";
+import { courseDataSchema, courseSchema } from "../utils/courses-validation.js";
 import pool from "../config/db.js";
 export default {
     createAdmin: (req, res, next) => {
@@ -199,6 +202,93 @@ export default {
             })
         } 
 
+        next()
+    },
+
+    createAssistent: (req, res, next) => {
+        const { error } = assistentSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        
+
+        next()
+    },
+
+    checkCategory: (req, res, next) => {
+        const { error } = categorySchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+
+        next()
+    },
+
+    checkCourses: (req, res, next) => {
+        const { banner } = req.files
+        const { error } = courseSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        if (!banner) {
+            return res.status(400).json({
+                status: 400,
+                message: 'Banner required!'
+            })
+        }
+        if(banner && !checkFile(banner)) {
+            return res.status(415).json({
+                status: 415,
+                message: 'Unsupported media type!'
+            })
+        } 
+
+        next()
+    },
+
+    checkCoursesData: (req, res, next) =>{ 
+        const { banner } = req.files
+        const { error } = courseDataSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        if(banner && !checkFile(banner)) {
+            return res.status(415).json({
+                status: 415,
+                message: 'Unsupported media type!'
+            })
+        }
+        
+        next()
+    },
+
+    checkAssistentData: (req, res, next) => {
+        const { photo } = req.files
+        const { error } = assistentDataSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        if(photo && !checkFile(photo)) {
+            return res.status(415).json({
+                status: 415,
+                message: 'Unsupported media type!'
+            })
+        }
         next()
     }
 }
