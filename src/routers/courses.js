@@ -1,11 +1,14 @@
 import express from 'express'
 import courseController from '../controllers/courses.js'
 import middleware from '../middleware/validation.js'
+import authGuard from '../middleware/auth.guard.js'
+import roleGuard from '../middleware/role.guard.js'
 const router = express.Router()
 
 router
-    .get('/courses', courseController.getCourses)
-    .post('/courses', middleware.checkCourses, courseController.createCourse)
-    .delete('/courses/:id', middleware.checkId('courses'), courseController.deleteCourse)
-    .put('/courses/:id', middleware.checkId('courses'), middleware.checkCoursesData, courseController.updateCourse)
+    .get('/courses',authGuard, roleGuard('admin'), courseController.getCourses)
+    .get('/courses/my', authGuard, roleGuard('teacher'), courseController.getMyCourse)
+    .post('/courses', authGuard, roleGuard('teacher'), middleware.checkCourses, courseController.createCourse)
+    .delete('/courses/:id', authGuard, roleGuard('teacher'), middleware.checkId('courses'), courseController.deleteCourse)
+    .put('/courses/:id',authGuard, roleGuard('teacher'), middleware.checkId('courses'), middleware.checkCoursesData, courseController.updateCourse)
 export default router

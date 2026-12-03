@@ -1,0 +1,59 @@
+
+            [12/2/2026, 12:51:00 PM_GET_/api/v1/admins/all_TypeError_next is not a function]
+        
+            [12/2/2026, 12:51:43 PM_GET_/api/v1/admins/all_TypeError_next is not a function]
+        
+            [12/2/2026, 12:55:13 PM_GET_/api/v1/admins/all_JsonWebTokenError_invalid signature]
+        
+            [12/2/2026, 1:00:15 PM_GET_/api/v1/admins/all_JsonWebTokenError_invalid signature]
+        
+            [12/2/2026, 1:01:23 PM_GET_/api/v1/admins/all_JsonWebTokenError_invalid signature]
+        
+            [12/3/2026, 11:07:48 AM_DELETE_/api/v1/admins/4_ReferenceError_next is not defined]
+        
+            [12/3/2026, 11:08:57 AM_DELETE_/api/v1/admins/4_ReferenceError_next is not defined]
+        
+            [12/3/2026, 11:49:12 AM_GET_/api/v1/courses/my_Error_error: column "teacher_id" does not exist]
+        
+            [12/3/2026, 12:59:03 PM_POST_/api/v1/sections_TypeError_Cannot read properties of undefined (reading 'id')]
+        
+            [12/3/2026, 12:59:56 PM_POST_/api/v1/sections_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/3/2026, 1:01:02 PM_POST_/api/v1/sections_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/3/2026, 1:01:31 PM_POST_/api/v1/sections_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/3/2026, 1:02:24 PM_POST_/api/v1/sections_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/3/2026, 1:04:04 PM_POST_/api/v1/sections_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/3/2026, 1:04:25 PM_POST_/api/v1/sections_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/3/2026, 1:04:49 PM_POST_/api/v1/sections_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/3/2026, 1:19:55 PM_POST_/api/v1/sections_Error_TypeError: Cannot read properties of undefined (reading 'teacher_id')]
+        
+            [12/3/2026, 1:22:31 PM_POST_/api/v1/sections_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/3/2026, 1:23:49 PM_POST_/api/v1/sections_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/3/2026, 1:26:17 PM_POST_/api/v1/sections_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/3/2026, 1:26:49 PM_POST_/api/v1/sections_Error_ReferenceError: courseId is not defined]
+        
+            [12/3/2026, 1:27:35 PM_POST_/api/v1/sections_Error_TypeError: Cannot read properties of undefined (reading 'teacher_id')]
+        
+            [12/3/2026, 1:43:29 PM_GET_/api/v1/sections/my_Error_error: operator does not exist: integer == integer]
+        
+            [12/3/2026, 1:51:28 PM_GET_/api/v1/sections_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/3/2026, 1:52:05 PM_GET_/api/v1/sections_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/3/2026, 1:52:31 PM_GET_/api/v1/sections_Error_error: relation "section" does not exist]
+        
+            [12/3/2026, 2:10:27 PM_DELETE_/api/v1/sections_Error_error: syntax error at or near "inner"]
+        
+            [12/3/2026, 2:12:25 PM_DELETE_/api/v1/sections_Error_error: syntax error at or near "on"]
+        
+            [12/3/2026, 2:49:38 PM_GET_/api/v1/sections_Error_error: column t.name does not exist]
+        

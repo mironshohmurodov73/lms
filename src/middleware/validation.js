@@ -5,6 +5,7 @@ import { assistentDataSchema, assistentSchema } from "../utils/assistents-valida
 import { categorySchema } from "../utils/categories.js";
 import { courseDataSchema, courseSchema } from "../utils/courses-validation.js";
 import pool from "../config/db.js";
+import { createSection, updateSection } from "../utils/sections-validation.js";
 export default {
     createAdmin: (req, res, next) => {
         const { error } = adminScheme.validate(req.body)
@@ -287,6 +288,28 @@ export default {
             return res.status(415).json({
                 status: 415,
                 message: 'Unsupported media type!'
+            })
+        }
+        next()
+    },
+
+    createSection: (req, res, next) => {
+        const { error } = createSection.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        next()
+    },
+
+    checkSection: (req, res, next) => {
+        const { error } = updateSection.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
             })
         }
         next()

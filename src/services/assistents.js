@@ -4,12 +4,17 @@ import path from 'path'
 class AssistentServices {
     async createAssistent(req) {
         const { fullname, phone, course_id, password} = req.body
-        const excistAssistent = await pool.query('select * from assistents where phone=$1', [phone])
-        if(excistAssistent.rows.length) {
-            return {
-                status: 409,
-                message: 'Assistent already excisted!'
-            }
+        let excistAdmin = await pool.query('select * from admins where phone=$1', [phone])
+        if (excistAdmin.rows.length) {
+            return next(new ConflictError(409, 'User already founded with this phone!'))
+        }
+        let excistTeacher = await pool.query('select * from teachers where phone=$1', [phone])
+        if (excistTeacher.rows.length) {
+            return next(new ConflictError(409, 'User already founded with this phone!'))
+        }
+        let excistAssistent = await pool.query('select * from assistents where phone=$1', [phone])
+        if (excistAssistent.rows.length) {
+            return next(new ConflictError(409, 'User already founded with this phone!'))
         }
         const hashPassword = await argon.hash(password)
         await pool.query('insert into assistents(fullname, phone, course_id, password) values($1, $2, $3, $4)', [fullname, phone, course_id, hashPassword])
