@@ -10,5 +10,5 @@ router
     .get('/sections', authGuard, roleGuard('admin'), sectionController.getSections)
     .post('/sections',authGuard, roleGuard('teacher'), middleware.createSection, sectionController.createSection)
     .delete('/sections', authGuard, roleGuard('teacher'), sectionController.deleteSection)
-    .put('/sections', authGuard, roleGuard('teacher'),middleware.checkSection, sectionController.updateSection)
+    .put('/sections', authGuard, roleGuard('teacher'), middleware.checkSection, sectionController.updateSection)
 export default router

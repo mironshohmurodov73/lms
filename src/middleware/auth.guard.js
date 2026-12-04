@@ -1,4 +1,4 @@
-import { BadRequestError, UnauthorizedError } from "../utils/error.js"
+import { BadRequestError, InternalServerError, UnauthorizedError } from "../utils/error.js"
 import JWT from 'jsonwebtoken'
 export default (req, res, next) => {
     try {
@@ -12,6 +12,11 @@ export default (req, res, next) => {
     } catch (error) {
         if(error.name == 'JsonWebTokenError') {
             return next(new BadRequestError(400, error))
+        } else if (error.name == 'TokenExpiredError') {
+            return next(new BadRequestError(400, 'Token Expired!'))
+        }
+        else {
+            return next(new InternalServerError(500, error))
         }
     }
 }

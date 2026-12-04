@@ -6,6 +6,7 @@ import { categorySchema } from "../utils/categories.js";
 import { courseDataSchema, courseSchema } from "../utils/courses-validation.js";
 import pool from "../config/db.js";
 import { createSection, updateSection } from "../utils/sections-validation.js";
+import { lessonSchema, lessonUpdateSchema } from "../utils/lessons-validation.js";
 export default {
     createAdmin: (req, res, next) => {
         const { error } = adminScheme.validate(req.body)
@@ -307,6 +308,28 @@ export default {
     checkSection: (req, res, next) => {
         const { error } = updateSection.validate(req.body)
         if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        next()
+    },
+
+    createLesson: (req, res, next) => {
+        const { error } = lessonSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        } 
+        next()
+    },
+
+    checkLesson: (req, res, next) => {
+        const { error } = lessonUpdateSchema.validate(req.body)
+        if(error) {
             return res.status(400).json({
                 status: 400,
                 message: error.message

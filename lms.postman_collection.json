@@ -14,10 +14,15 @@
           "name": "admins",
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_10dc}}"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"fullname\": \"Salim\",\r\n    \"phone\": \"998991234567\",\r\n    \"password\": \"salim99\"\r\n}",
+              "raw": "{\r\n    \"fullname\": \"Ali\",\r\n    \"phone\": \"998999999999\",\r\n    \"password\": \"123456\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -44,10 +49,15 @@
           "name": "admins",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_10dc}}"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"fullname\": \"Salim\",\r\n    \"phone\": \"998991234567\",\r\n    \"password\": \"salim99\"\r\n}",
+              "raw": "",
               "options": {
                 "raw": {
                   "language": "json"
@@ -75,7 +85,12 @@
           "name": "admins",
           "request": {
             "method": "DELETE",
-            "header": [],
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_10dc}}"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\r\n    \"fullname\": \"Salim\",\r\n    \"phone\": \"998991234567\",\r\n    \"password\": \"salim99\"\r\n}",
@@ -86,7 +101,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:5050/api/v1/admins/3",
+              "raw": "http://localhost:5050/api/v1/admins/1",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -96,7 +111,7 @@
                 "api",
                 "v1",
                 "admins",
-                "3"
+                "1"
               ]
             }
           },
@@ -106,7 +121,12 @@
           "name": "admins",
           "request": {
             "method": "PUT",
-            "header": [],
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_10dc}}"
+              }
+            ],
             "body": {
               "mode": "formdata",
               "formdata": [
@@ -135,7 +155,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:5050/api/v1/admins/1",
+              "raw": "http://localhost:5050/api/v1/admins/4",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -145,7 +165,7 @@
                 "api",
                 "v1",
                 "admins",
-                "1"
+                "4"
               ]
             }
           },
@@ -160,7 +180,12 @@
           "name": "teachers",
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_0t73}}"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{ \r\n    \"fullname\": \"Bobur Samatov\",\r\n    \"phone\": \"998992223316\",\r\n    \"password\": \"123456\",\r\n    \"experience\": \"2 yil\",\r\n    \"job\": \"Sowtware engineer\",\r\n    \"site\": \"https://nimadir.com\",\r\n    \"instagram\": \"https://instagram.com/bobur_4\"\r\n}",
@@ -190,7 +215,12 @@
           "name": "teachers",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_0t73}}"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\r\n    \"fullname\": \"Salim\",\r\n    \"phone\": \"998991234567\",\r\n    \"password\": \"salim99\"\r\n}",
@@ -221,9 +251,14 @@
           "name": "teachers",
           "request": {
             "method": "DELETE",
-            "header": [],
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_04wi}}"
+              }
+            ],
             "url": {
-              "raw": "http://localhost:5050/api/v1/teachers/3",
+              "raw": "http://localhost:5050/api/v1/teachers/4",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -233,7 +268,7 @@
                 "api",
                 "v1",
                 "teachers",
-                "3"
+                "4"
               ]
             }
           },
@@ -243,7 +278,12 @@
           "name": "teachers",
           "request": {
             "method": "PUT",
-            "header": [],
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_04wi}}"
+              }
+            ],
             "body": {
               "mode": "formdata",
               "formdata": [
@@ -297,6 +337,71 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "teachers/one",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_04wi}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "fullname",
+                  "value": "Alijon Salimov",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "998993333333",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "654321",
+                  "type": "text"
+                },
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1e8f9f-c912-4f30-82e7-414cbbaa899b"
+                  ]
+                },
+                {
+                  "key": "site",
+                  "value": "https://alijon.com",
+                  "type": "text"
+                },
+                {
+                  "key": "job",
+                  "value": "frontend-developer",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:5050/api/v1/teachers/one/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5050",
+              "path": [
+                "api",
+                "v1",
+                "teachers",
+                "one",
+                "2"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -307,10 +412,15 @@
           "name": "assistents",
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_0giy}}"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"fullname\": \"Xikmat Asrorov\",\r\n    \"phone\": \"998907231144\",\r\n    \"course_id\": 3,\r\n    \"password\": \"1234567\"\r\n}",
+              "raw": "{\r\n    \"fullname\": \"Alibek\",\r\n    \"phone\": \"998907231122\",\r\n    \"course_id\": 3,\r\n    \"password\": \"1234567\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -337,7 +447,12 @@
           "name": "assistents",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_0giy}}"
+              }
+            ],
             "url": {
               "raw": "http://localhost:5050/api/v1/assistents",
               "protocol": "http",
@@ -358,9 +473,23 @@
           "name": "assistents",
           "request": {
             "method": "DELETE",
-            "header": [],
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_0giy}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"id\" : 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
-              "raw": "http://localhost:5050/api/v1/assistents/1",
+              "raw": "http://localhost:5050/api/v1/assistents",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -369,8 +498,7 @@
               "path": [
                 "api",
                 "v1",
-                "assistents",
-                "1"
+                "assistents"
               ]
             }
           },
@@ -380,7 +508,12 @@
           "name": "assistents",
           "request": {
             "method": "PUT",
-            "header": [],
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_0giy}}"
+              }
+            ],
             "body": {
               "mode": "formdata",
               "formdata": [
@@ -402,14 +535,14 @@
                   ]
                 },
                 {
-                  "key": "",
-                  "value": "",
+                  "key": "id",
+                  "value": "3",
                   "type": "text"
                 }
               ]
             },
             "url": {
-              "raw": "http://localhost:5050/api/v1/assistents/2",
+              "raw": "http://localhost:5050/api/v1/assistents",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -418,8 +551,7 @@
               "path": [
                 "api",
                 "v1",
-                "assistents",
-                "2"
+                "assistents"
               ]
             }
           },
@@ -692,8 +824,485 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "courses/my",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_09tt}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fullname\": \"Salim\",\r\n    \"phone\": \"998991234567\",\r\n    \"password\": \"salim99\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5050/api/v1/courses/my",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5050",
+              "path": [
+                "api",
+                "v1",
+                "courses",
+                "my"
+              ]
+            }
+          },
+          "response": []
         }
       ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"phone\": \"998992223316\",\r\n    \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5050/api/v1/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5050",
+              "path": [
+                "api",
+                "v1",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "sections",
+      "item": [
+        {
+          "name": "sections",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_1dif}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"course_id\": 6,\r\n    \"name\": \"Kirish\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5050/api/v1/sections",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5050",
+              "path": [
+                "api",
+                "v1",
+                "sections"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "sections/my",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_1dif}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5050/api/v1/sections/my",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5050",
+              "path": [
+                "api",
+                "v1",
+                "sections",
+                "my"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "sections",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_0pd1}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5050/api/v1/sections",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5050",
+              "path": [
+                "api",
+                "v1",
+                "sections"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "sections",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_1138}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 6\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5050/api/v1/sections",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5050",
+              "path": [
+                "api",
+                "v1",
+                "sections"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "sections",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_1138}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 5,\r\n    \"name\": \"asdd\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5050/api/v1/sections",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5050",
+              "path": [
+                "api",
+                "v1",
+                "sections"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "lessons",
+      "item": [
+        {
+          "name": "lessons",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_1329}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "section_id",
+                  "value": "9",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "1-dars",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "postman-cloud:///1f1db514-3b05-46e0-bb1d-a36b3bf5555e"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:5050/api/v1/lessons",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5050",
+              "path": [
+                "api",
+                "v1",
+                "lessons"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "lessons/my",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_03id}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5050/api/v1/lessons/my",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5050",
+              "path": [
+                "api",
+                "v1",
+                "lessons",
+                "my"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "lessons",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_011u}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5050/api/v1/lessons",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5050",
+              "path": [
+                "api",
+                "v1",
+                "lessons"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "lessons",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_18fx}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 2,\r\n    \"name\": \"Backendga kirish\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5050/api/v1/lessons",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5050",
+              "path": [
+                "api",
+                "v1",
+                "lessons"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "lessons",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{json_web_token_0969}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5050/api/v1/lessons",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5050",
+              "path": [
+                "api",
+                "v1",
+                "lessons"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0jsd",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_04wi",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_10dc",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0t73",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_09tt",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1dif",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0pd1",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1138",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1329",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_03id",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_011u",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_18fx",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0969",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0giy",
+      "secret": true
     }
   ]
 }

@@ -57,3 +57,17 @@
         
             [12/3/2026, 2:49:38 PM_GET_/api/v1/sections_Error_error: column t.name does not exist]
         
+            [12/4/2026, 10:06:56 AM_POST_/api/v1/lessons_Error_error: relation "section" does not exist]
+        
+            [12/4/2026, 10:07:35 AM_POST_/api/v1/lessons_Error_error: relation "section" does not exist]
+        
+            [12/4/2026, 10:28:52 AM_GET_/api/v1/lessons/my_TypeError_Invalid status code: undefined. Status code must be an integer.]
+        
+            [12/4/2026, 10:29:55 AM_GET_/api/v1/lessons/my_TypeError_Invalid status code: undefined. Status code must be an integer.]
+        
+            [12/4/2026, 10:30:26 AM_GET_/api/v1/lessons/my_TypeError_Invalid status code: undefined. Status code must be an integer.]
+        
+            [12/4/2026, 10:34:46 AM_GET_/api/v1/lessons/my_Error_TokenExpiredError: jwt expired]
+        
+            [12/4/2026, 11:16:37 AM_PUT_/api/v1/lessons_Error_ReferenceError: lesson_id is not defined]
+        
