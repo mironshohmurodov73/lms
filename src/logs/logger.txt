@@ -71,3 +71,65 @@
         
             [12/4/2026, 11:16:37 AM_PUT_/api/v1/lessons_Error_ReferenceError: lesson_id is not defined]
         
+            [12/5/2026, 5:55:03 PM_POST_/api/v1/login_Error_Internal Server Error!]
+        
+            [12/5/2026, 5:55:24 PM_POST_/api/v1/login_Error_Internal Server Error!]
+        
+            [12/5/2026, 5:55:25 PM_POST_/api/v1/login_Error_Internal Server Error!]
+        
+            [12/5/2026, 5:55:26 PM_POST_/api/v1/login_Error_Internal Server Error!]
+        
+            [12/5/2026, 5:55:26 PM_POST_/api/v1/login_Error_Internal Server Error!]
+        
+            [12/5/2026, 5:55:27 PM_POST_/api/v1/login_Error_Internal Server Error!]
+        
+            [12/5/2026, 5:55:27 PM_POST_/api/v1/login_Error_Internal Server Error!]
+        
+            [12/5/2026, 5:55:28 PM_POST_/api/v1/login_Error_Internal Server Error!]
+        
+            [12/5/2026, 5:55:29 PM_POST_/api/v1/login_Error_Internal Server Error!]
+        
+            [12/5/2026, 5:59:13 PM_POST_/api/v1/login_Error_Internal Server Error!]
+        
+            [12/5/2026, 6:13:45 PM_GET_/api/v1/courses/my_Error_error: column t.name does not exist]
+        
+            [12/5/2026, 6:15:35 PM_POST_/api/v1/courses_Error_error: new row for relation "courses" violates check constraint "courses_level_check"]
+        
+            [12/5/2026, 10:02:33 PM_POST_/api/v1/materials_Error_TypeError: Cannot destructure property 'file' of 'req.files' as it is null.]
+        
+            [12/5/2026, 10:04:34 PM_POST_/api/v1/materials_Error_TypeError: Cannot destructure property 'file' of 'req.files' as it is null.]
+        
+            [12/5/2026, 10:10:47 PM_POST_/api/v1/materials_Error_error: bind message supplies 2 parameters, but prepared statement "" requires 3]
+        
+            [12/6/2026, 12:16:57 PM_GET_/api/v1/materials_Error_error: syntax error at or near "innner"]
+        
+            [12/6/2026, 4:19:44 PM_PUT_/api/v1/materials_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/6/2026, 4:20:41 PM_PUT_/api/v1/materials_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/6/2026, 4:51:20 PM_PUT_/api/v1/materials_Error_Error: ENOENT: no such file or directory, unlink 'C:\Users\UB\Desktop\D\n8\4-dars\src\uploads\materials\uploads\materials\1796600015465.jpg']
+        
+            [12/6/2026, 5:01:00 PM_DELETE_/api/v1/materials_Error_error: invalid input syntax for type integer: "asd"]
+        
+            [12/6/2026, 7:00:44 PM_PUT_/api/v1/homeworks_Error_TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string. Received null]
+        
+            [12/6/2026, 7:01:24 PM_PUT_/api/v1/homeworks_Error_TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string. Received null]
+        
+            [12/6/2026, 7:02:54 PM_PUT_/api/v1/homeworks_Error_TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string. Received null]
+        
+            [12/6/2026, 7:07:13 PM_PUT_/api/v1/homeworks_Error_TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string. Received an instance of Result]
+        
+            [12/7/2026, 9:51:49 AM_POST_/api/v1/exams_Error_error: null value in column "correct_answer" of relation "exams" violates not-null constraint]
+        
+            [12/7/2026, 9:54:04 AM_POST_/api/v1/exams_Error_error: null value in column "correct_answer" of relation "exams" violates not-null constraint]
+        
+            [12/7/2026, 10:02:36 AM_GET_/api/v1/exams_TypeError_examServices.getExamsAll is not a function]
+        
+            [12/7/2026, 10:11:43 AM_GET_/api/v1/exams/my_Error_TypeError: Class constructor NotFoundError cannot be invoked without 'new']
+        
+            [12/7/2026, 10:12:56 AM_GET_/api/v1/exams/my_Error_TypeError: Class constructor NotFoundError cannot be invoked without 'new']
+        
+            [12/7/2026, 10:25:37 AM_PUT_/api/v1/exams_Error_ReferenceError: correct_answer is not defined]
+        
+            [12/7/2026, 10:26:55 AM_PUT_/api/v1/exams_Error_error: new row for relation "exams" violates check constraint "exams_correct_answer_check"]
+        

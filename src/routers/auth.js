@@ -1,7 +1,8 @@
 import express from 'express'
 import authController from '../controllers/auth.js'
+import middleware from '../middleware/validation.js'
 const router = express.Router()
 
-router.post('/login', authController.login)
+router.post('/login', middleware.checkLogin, authController.login)
 
 export default router

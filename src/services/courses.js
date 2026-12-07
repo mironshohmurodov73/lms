@@ -4,7 +4,7 @@ import { ConflictError, ForbiddenError, InternalServerError, NotFoundError } fro
 class CourseServices {
     async getCourses(next) {
         try {
-            let courses = await pool.query('select * from courses')
+            let courses = await pool.query('select c.id, c.banner, c.intro_video, c.name, c.description, c.level, c2.name as category, c.created_at, c.status, t.fullname as teacher from courses c inner join teachers t on c.teacher_id = t.id inner join categories c2 on c.category_id = c2.id')
             if (!courses.rows.length) {
                 return {
                     status: 200,
@@ -23,7 +23,7 @@ class CourseServices {
     async getMyCourse(req, next) {
         try {
             const teacherId = req.user.id
-            const course = await pool.query('select * from courses where teacher_id=$1', [teacherId])
+            const course = await pool.query('select c.id, c.banner, c.intro_video, c.name, c.description, c.level, c2.name as category, c.created_at, c.status, t.fullname as teacher from courses c inner join teachers t on c.teacher_id = t.id inner join categories c2 on c.category_id = c2.id where c.teacher_id=$1', [teacherId])
             if(!course.rows.length) {
                 return next(new NotFoundError(404, 'Courses not found with this teacher!'))
             }
@@ -47,14 +47,14 @@ class CourseServices {
                 return next(new ConflictError(409, 'Course already excisted!'))
             }
             const bannerName = Date.now() + path.extname(banner.name)
-            banner.mv(path.join(process.cwd(), 'src', 'uploads', bannerName), (err) => {
+            banner.mv(path.join(process.cwd(), 'src', 'uploads', 'images', bannerName), (err) => {
                 if (err) {
                     console.log(err)
                 }
             })
             if(intro_video) {
                 videoName = Date.now() + path.extname(intro_video.name)
-                intro_video.mv(path.join(process.cwd(), 'src', 'uploads', videoName), (err) => {
+                intro_video.mv(path.join(process.cwd(), 'src', 'uploads', 'videos', videoName), (err) => {
                     if (err) {
                         console.log(err)
                     }
@@ -102,7 +102,7 @@ class CourseServices {
             let videoName
             if(banner) {
                 bannerName = Date.now() + path.extname(banner.name)
-                banner.mv(path.join(process.cwd(), 'src', 'uploads', bannerName), (err) => {
+                banner.mv(path.join(process.cwd(), 'src', 'uploads', 'images', bannerName), (err) => {
                     if (err) {
                         console.log(err)
                     }
@@ -110,7 +110,7 @@ class CourseServices {
             }
             if(intro_video) {
                 videoName = Date.now() + path.extname(intro_video.name)
-                intro_video.mv(path.join(process.cwd(), 'src', 'uploads', videoName), (err) => {
+                intro_video.mv(path.join(process.cwd(), 'src', 'uploads', 'videos', videoName), (err) => {
                     if (err) {
                         console.log(err)
                     }

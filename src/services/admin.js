@@ -70,7 +70,7 @@ class AdminService{
             let photoName
             if (photo) {
                 photoName = Date.now() + path.extname(photo.name)
-                photo.mv(path.join(process.cwd(), 'src', 'uploads', photoName), (err) => {
+                photo.mv(path.join(process.cwd(), 'src', 'uploads', 'images', photoName), (err) => {
                     if(err) {
                         console.log(err)
                     }

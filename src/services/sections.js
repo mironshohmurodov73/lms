@@ -29,7 +29,7 @@ class SectionServices {
     async getMySection(req, next) {
         try{
             const teacherId = req.user.id
-            const section = await pool.query('select s.id, s.course_id, s.name from sections s inner join courses c on s.course_id = c.id where c.teacher_id=$1', [teacherId])
+            const section = await pool.query('select s.id, c.name as course, s.name from sections s inner join courses c on s.course_id = c.id where c.teacher_id=$1', [teacherId])
             if(!section.rows.length) {
                 return next(new NotFoundError(404, 'Sections not found!'))
             }

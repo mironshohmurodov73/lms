@@ -7,6 +7,9 @@ import courseRouter from './courses.js'
 import authRouter from './auth.js'
 import sectionRouter from './sections.js'
 import lessonRouter from './lessons.js'
+import materialRouter from './materials.js'
+import homeworkRouter from './homeworks.js'
+import examRouter from './exams.js'
 const app = express()
 app.use('/api/v1', adminsRouter)
 app.use('/api/v1', teacherRouter)
@@ -16,5 +19,8 @@ app.use('/api/v1', courseRouter)
 app.use('/api/v1', authRouter)
 app.use('/api/v1', sectionRouter)
 app.use('/api/v1', lessonRouter)
+app.use('/api/v1', materialRouter)
+app.use('/api/v1', homeworkRouter)
+app.use('/api/v1', examRouter)
 
 export default app

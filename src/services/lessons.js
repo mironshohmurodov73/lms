@@ -23,9 +23,10 @@ class LessonServices {
             if(!allowType.includes(path.extname(file.name))) {
                 return next(new UnsupportedMediaTypeError(415, 'Invalid file!'))
             }
-            let filename = Date.now() + path.extname(file.name)
-            await pool.query('insert into lessons(section_id, name, description, file) values($1, $2, $3, $4)', [section_id, name, description, filename])
-            file.mv(path.join(process.cwd(), 'src', 'uploads', filename), err => {
+            let filename = Date.now() + path.extname(file.name)    
+            let link = '/uploads/videos/' + filename
+            await pool.query('insert into lessons(section_id, name, description, file) values($1, $2, $3, $4)', [section_id, name, description, link])
+            file.mv(path.join(process.cwd(), 'src', 'uploads', 'videos', filename), err => {
                 if(err) {
                     console.log(err)
                 }
@@ -64,10 +65,10 @@ class LessonServices {
     async getAllLessons(req, next) {
         try {
             const lesson = await pool.query(`
-                select l.id, l.name, s.name as section, l.description, l.file, t.fullname as teacher from lessons l 
+                select l.id, l.name, s.name as section, c.name as course, l.description, l.file, t.fullname as teacher from lessons l 
                 inner join sections s on s.id = l.section_id
                 inner join courses c on s.course_id = c.id
-                inner join teachers t on c.teacher_id = t.id
+                inner join teachers t on c.teacher_id = t.id    
             `)
             if(!lesson.rows.length) {
                 return next(new NotFoundError(404, 'Lesson Empty!'))

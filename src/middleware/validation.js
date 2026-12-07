@@ -7,6 +7,10 @@ import { courseDataSchema, courseSchema } from "../utils/courses-validation.js";
 import pool from "../config/db.js";
 import { createSection, updateSection } from "../utils/sections-validation.js";
 import { lessonSchema, lessonUpdateSchema } from "../utils/lessons-validation.js";
+import { loginSchema } from "../utils/login-validation.js";
+import { materialIdSchema, materialSchema, updateMaterialSchema } from "../utils/materials-validation.js";
+import { homeworkIdSchema, homeworkSchema, updateHomeworkSchema } from "../utils/homeworks-validation.js";
+import { examIdSchema, examSchema, updateExamSchema } from "../utils/exams-validation.js";
 export default {
     createAdmin: (req, res, next) => {
         const { error } = adminScheme.validate(req.body)
@@ -336,6 +340,115 @@ export default {
             })
         }
         next()
+    },
+
+    checkLogin: (req, res, next) => {
+        const { error } = loginSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        next()
+    },
+    
+    createMaterial: (req, res, next) => {
+        const { error } = materialSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        next()
+    },
+
+    checkMaterial: (req, res, next) => {
+        const { error } = updateMaterialSchema.validate(req.body)
+        if( error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        next()
+    },
+
+    checkIdMaterial: (req, res, next) => {
+        const { error } = materialIdSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        next()
+    },
+
+    createHomework: (req, res, next) => {
+        const { error } = homeworkSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        next()
+    },
+
+    checkHomework: (req, res, next) => {
+        const { error } = updateHomeworkSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        next()
+    },
+
+    checkIdHomework: (req, res, next) => {
+        const { error } = homeworkIdSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        } 
+        next()
+    },
+
+    createExam: (req, res, next) => {
+        const { error } = examSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        next()
+    },
+
+    checkExam: (req, res, next) => {
+        const { error } = updateExamSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        next()
+    },
+
+    checkIdExam: (req, res, next) => {
+        const { error } = examIdSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
     }
 }
 
