@@ -31,3 +31,7 @@ export const buyCourse = Joi.object({
 export const idSchema = Joi.object({
     category_id: Joi.number().positive()
 })
+
+export const courseIdSchema = Joi.object({
+    course_id: Joi.number().positive().required()
+})

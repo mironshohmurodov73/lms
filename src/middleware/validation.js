@@ -3,7 +3,7 @@ import { checkFile } from "../utils/admins-validation.js";
 import { teacherScheme } from "../utils/teachers-validation.js";
 import { assistentDataSchema, assistentSchema } from "../utils/assistents-validation.js";
 import { categorySchema } from "../utils/categories.js";
-import { buyCourse, buyTokenCourse, idSchema, courseDataSchema, courseSchema } from "../utils/courses-validation.js";
+import { buyCourse, buyTokenCourse, idSchema, courseDataSchema, courseSchema, courseIdSchema } from "../utils/courses-validation.js";
 import pool from "../config/db.js";
 import { createSection, updateSection } from "../utils/sections-validation.js";
 import { lessonSchema, lessonUpdateSchema } from "../utils/lessons-validation.js";
@@ -267,7 +267,7 @@ export default {
     },
 
     checkCategoryId: (req, res, next) => {
-        const { category_id } = req.body || {}
+        const { category_id } = req.query || {}
         if(category_id) {
             const { error } = idSchema.validate(req.body)
             if(error) {
@@ -279,6 +279,16 @@ export default {
             next()
         }else {
             next()
+        }
+    },
+
+    checkCourseId: (req, res, next) => {
+        const { error } = courseIdSchema.validate(req.query)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
         }
     },
 
