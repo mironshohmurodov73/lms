@@ -5,5 +5,5 @@ export const paymentSchema = Joi.object({
     course_id: Joi.number().positive().required(),
     category_id: Joi.number().positive().required(),
     cost: Joi.number().positive().required(),
-    type: Joi.string().required()
+    type: Joi.string().required(),
 })

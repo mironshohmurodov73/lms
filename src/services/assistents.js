@@ -1,7 +1,7 @@
 import pool from "../config/db.js"
 import argon from 'argon2'
 import path from 'path'
-import { ConflictError, InternalServerError, NotFoundError } from "../utils/error.js"
+import { BadRequestError, ConflictError, InternalServerError, NotFoundError } from "../utils/error.js"
 class AssistentServices {
     async createAssistent(req, next) {
         try {
@@ -22,6 +22,10 @@ class AssistentServices {
             if(excistStudent.rows.length) {
                 return next(new ConflictError(409, 'User already founded with this phone! ✖️'))
             }
+            const excistCourse = await pool.query('select * from courses where id=$1', [course_id])
+            if(!excistCourse.rows.length) {
+                return next(new NotFoundError(404, 'Course not found with this id!'))
+            }
             const hashPassword = await argon.hash(password)
             await pool.query('insert into assistents(fullname, phone, course_id, password) values($1, $2, $3, $4)', [fullname, phone, course_id, hashPassword])
             return {
@@ -33,7 +37,7 @@ class AssistentServices {
         }
     }
 
-    async getAssistents() {
+    async getAssistents(req, next) {
         try {
             let assistents = await pool.query('select a.id, a.fullname, a.phone, a.photo, a.course_id , a.status, a.created_at from assistents a')
             if (!assistents.rows.length) {
@@ -48,7 +52,7 @@ class AssistentServices {
         }
     }
 
-    async deleteAssistent(req) {
+    async deleteAssistent(req, next) {
         try {
             const { id } = req.body 
             const assistent = await pool.query('select * from assistents where id=$1', [id])
@@ -65,7 +69,7 @@ class AssistentServices {
         }
     }
 
-    async updateAssistent(req) {
+    async updateAssistent(req, next) {
         try {
             const { photo } = req.files || {}
             const { id, fullname, phone, password, course_id} = req.body || {}
@@ -103,7 +107,11 @@ class AssistentServices {
                 message: 'Assistent updated! ✅'
             }
         } catch (error) {
-            return next(new InternalServerError(500, error))
+            if(error.code == 23505) {
+                return next(new BadRequestError(400, 'Phone already registered!'))
+            } else {
+                 return next(new InternalServerError(500, error))
+            }
         }
     }
 }

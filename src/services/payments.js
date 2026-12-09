@@ -44,13 +44,17 @@ class PaymentServices {
     }
 
     async getPayments(req, next) {
-        const payments = await pool.query('select p.id, s.photo, s.fullname, c.name as course, c2.name as category, c.cost, p.created_at, p.status from payments p inner join students s on p.student_id=s.id inner join courses c on p.course_id=c.id inner join categories c2 on p.category_id=c2.id')
-        if(!payments.rows.length) {
-            return next(new NotFoundError(404, 'Payments are empty! 🔍'))
-        }
-        return {
-            status: 200,
-            data: payments.rows
+        try {
+            const payments = await pool.query('select p.id, s.photo, s.fullname, c.name as course, c2.name as category, p.cost, p.created_at, p.status from payments p inner join students s on p.student_id=s.id inner join courses c on p.course_id=c.id inner join categories c2 on p.category_id=c2.id')
+            if(!payments.rows.length) {
+                return next(new NotFoundError(404, 'Payments are empty! 🔍'))
+            }
+            return {
+                status: 200,
+                data: payments.rows
+            }
+        } catch(error) {
+            return next(new InternalServerError(500, error))
         }
     }
 }

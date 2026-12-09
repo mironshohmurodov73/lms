@@ -53,7 +53,7 @@ class TeacherService {
         }
     }
 
-    async getAllTeachers(req) {
+    async getAllTeachers(req, next) {
         try {
             let teachers = await pool.query('select id, fullname, phone, photo, experience, job, site, description, facebook, telegram, linked_in, instagram, git_hub from teachers')
             return {
@@ -65,12 +65,16 @@ class TeacherService {
         }
     }
 
-    async deleteTeacher(req) {
-        const { id } = req.params
-        await pool.query('delete from teachers where id=$1', [id])
-        return {
-            status: 200,
-            message: 'Teacher deleted! ✅'
+    async deleteTeacher(req, next) {
+        try {
+            const { id } = req.params
+            await pool.query('delete from teachers where id=$1', [id])
+            return {
+                status: 200,
+                message: 'Teacher deleted! ✅'
+            }
+        } catch(error) {
+            return next(new InternalServerError(500, error))
         }
     }
 
@@ -121,7 +125,11 @@ class TeacherService {
                 message: 'Teacher updated! ✅'
             }
         } catch(error) {
-            return next(new InternalServerError(500, error))
+            if(error.code == 23505) {
+                return next(new BadRequestError(400, 'Phone already registered!'))
+            } else {
+                return next(new InternalServerError(500, error))
+            }
         }
     }
 }

@@ -87,18 +87,23 @@ class AdminService{
             if (password) {
                 hashPassword = await argon.hash(password)
             }
-            let str = ''
-            str += fullname ? `fullname='${fullname}'` : ''
-            str += phone ? (fullname ? `, phone='${phone}'` : `phone='${phone}'`) : ''
-            str += password ? (fullname || phone ? `, password='${hashPassword}'` : `password='${hashPassword}'`) : ''
-            str += photo ? (fullname || phone || password ? `, photo='/uploads/${photoName}'` : `photo='/uploads/${photoName}'`) : ''
-            await pool.query(`update admins set ${str} where id=$1`, [id])
+            await pool.query(`
+                update admins set
+                fullname=coalesce($1, fullname),
+                phone=coalesce($2, phone),
+                password=coalesce($3, password),
+                photo=coalesce($4, photo)
+            `, [fullname, phone, hashPassword, photoName])
             return {
                 status: 200,
                 message: 'Admin updated! ✅'
             }
         } catch (error) {
-            return next(new InternalServerError(500, error))
+            if(error.code == 23505) {
+                return next(new BadRequestError(400, 'Phone already registered!'))
+            } else {
+                return next(new InternalServerError(500, error))
+            }
         }
     }
 }

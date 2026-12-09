@@ -12,7 +12,7 @@ import homeworkRouter from './homeworks.js'
 import examRouter from './exams.js'
 import studentRouter from './students.js'
 import paymentRouter from './payments.js'
-const app = express()
+const app = express.Router()
 app.use('/api/v1', adminsRouter)
 app.use('/api/v1', teacherRouter)
 app.use('/api/v1', assistentRouter)

@@ -5,7 +5,6 @@ import fileUpload from 'express-fileupload'
 import path from 'path'
 import appRouter from './routers/index.js'
 import fs from 'fs'
-import { getSystemErrorMap } from 'util'
 const app = express()
 app.use(express.json())
 app.use(fileUpload())

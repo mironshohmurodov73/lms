@@ -76,7 +76,6 @@ class MaterialServices {
             const { file } = req.files || {}
             const teacherId = req.user.id
             let filename
-            let link
             const excistMaterial = await pool.query('select * from materials where id=$1', [id])
             if(!excistMaterial.rows.length) {
                 return next(new NotFoundError(404, 'Material not found with this id!'))
@@ -94,21 +93,13 @@ class MaterialServices {
             }
             if(file) {
                 filename = Date.now() + path.extname(file.name)
-                link = '/uploads/materials/' + filename
-                let oldFile = await pool.query('select file from materials where id=$1', [id])
-                oldFile = oldFile.rows[0].file
-                fs.unlinkSync(path.join(process.cwd(), 'src', oldFile), err => {
-                    if(err) {
-                        console.log(err)
-                    }
-                })
                 file.mv(path.join(process.cwd(), 'src', 'uploads', 'materials', filename), err => {
                 if(err) {
                     console.log(err)
                 }
             })
             }
-            await pool.query('update materials set description=coalesce($1, description), file=coalesce($2, file) where id=$3', [description, link, id])
+            await pool.query('update materials set description=coalesce($1, description), file=coalesce($2, file) where id=$3', [description, filename, id])
             
             return {
                 status: 200,

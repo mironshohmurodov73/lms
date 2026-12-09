@@ -143,7 +143,11 @@ class CourseServices {
                 message: 'Course created! ✅'
             }
         } catch(error) {
-            return next(new InternalServerError(500, error))
+            if(error.code == 23514) {
+                return next(new BadRequestError(400, `Levels can be only 'beginner', 'intermediate', 'advanced'`))
+            } else {
+                return next(new InternalServerError(500, error))
+            }
         }
     }
 
@@ -226,7 +230,7 @@ class CourseServices {
                     return next(new NotFoundError(404, 'Course not found with this id! 🔍'))
                 }
                 if(course.rows[0].cost != cost) {
-                    return next(new ForbiddenError(403, 'The price of course is ', course.rows[0].cost + ' 💵'))
+                    return next(new ForbiddenError(403, 'The price of course is ' + course.rows[0].cost + ' 💵'))
                 }
                 const excistPayment = await pool.query('select * from payments where student_id=$1 and course_id=$2', [studentId, course_id])
                 if(excistPayment.rows.length) {
