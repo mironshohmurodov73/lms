@@ -24,8 +24,7 @@ class LessonServices {
                 return next(new UnsupportedMediaTypeError(415, 'Invalid file!'))
             }
             let filename = Date.now() + path.extname(file.name)    
-            let link = '/uploads/videos/' + filename
-            await pool.query('insert into lessons(section_id, name, description, file) values($1, $2, $3, $4)', [section_id, name, description, link])
+            await pool.query('insert into lessons(section_id, name, description, file) values($1, $2, $3, $4)', [section_id, name, description, filename])
             file.mv(path.join(process.cwd(), 'src', 'uploads', 'videos', filename), err => {
                 if(err) {
                     console.log(err)
@@ -33,7 +32,7 @@ class LessonServices {
             })
             return {
                 status: 201,
-                message: 'Lesson created!'
+                message: 'Lesson created! ✅'
             }
         } catch(error) {
             return next(new InternalServerError(500, error))
@@ -103,7 +102,7 @@ class LessonServices {
             await pool.query('update lessons set name=coalesce($1, name), description=coalesce($2, description) where id=$3', [name, description, id])
             return {
                 status: 200,
-                message: 'Lesson updated!'
+                message: 'Lesson updated! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))
@@ -131,7 +130,7 @@ class LessonServices {
             await pool.query('delete from lessons where id=$1', [id])
             return {
                 status: 200,
-                message: 'Lesson deleted!'
+                message: 'Lesson deleted! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))

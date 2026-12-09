@@ -1,11 +1,14 @@
 import pool from '../config/db.js'
 import argon from 'argon2'
 import path from 'path'
-import { ConflictError, ForbiddenError, InternalServerError } from '../utils/error.js'
+import { ConflictError, ForbiddenError, InternalServerError, NotFoundError } from '../utils/error.js'
 class AdminService{
     async getAllAdmins(req, next) {
         try {
             let admins = await pool.query('select id, photo, fullname, phone, role, created_at, status from admins')
+            if(!admins.rows.length){
+                return next(new NotFoundError(404, 'Admins are empty! 🤷‍♂️'))
+            }
             return {
                 status: 200,
                 data: admins.rows
@@ -20,21 +23,25 @@ class AdminService{
             const { fullname, phone, password } = req.body
             let excistAdmin = await pool.query('select * from admins where phone=$1', [phone])
             if (excistAdmin.rows.length) {
-                return next(new ConflictError(409, 'User already founded with this phone!'))
+                return next(new ConflictError(409, 'User already founded with this phone! ✖️'))
             }
             let excistTeacher = await pool.query('select * from teachers where phone=$1', [phone])
             if (excistTeacher.rows.length) {
-                return next(new ConflictError(409, 'User already founded with this phone!'))
+                return next(new ConflictError(409, 'User already founded with this phone! ✖️'))
             }
             let excistAssistent = await pool.query('select * from assistents where phone=$1', [phone])
             if (excistAssistent.rows.length) {
-                return next(new ConflictError(409, 'User already founded with this phone!'))
+                return next(new ConflictError(409, 'User already founded with this phone! ✖️'))
+            }
+            let excistStudent = await pool.query('select * from students where phone=$1', [phone])
+            if(excistStudent.rows.length) {
+                return next(new ConflictError(409, 'User already founded with this phone! ✖️'))
             }
             const hashPassword = await argon.hash(password)
             await pool.query('insert into admins(fullname, phone, password) values($1, $2, $3)', [fullname, phone, hashPassword])
             return {
                 status: 201,
-                message: 'Admin created!'
+                message: 'Admin created! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))
@@ -46,12 +53,12 @@ class AdminService{
             const { id } = req.params
             const adminId = req.user.id
             if(id != adminId) {
-                return next(new ForbiddenError(403,'Forbidden!'))
+                return next(new ForbiddenError(403,'Forbidden! ✖️'))
             }
             await pool.query('delete from admins where id=$1', [id])
             return {
                 status: 200,
-                message: 'Admin deleted!'
+                message: 'Admin deleted! ✅'
             }
         } catch(error) {
             return next(new InternalServerError(500, error))
@@ -65,7 +72,7 @@ class AdminService{
             const { photo } = req.files || {}
             const adminId = req.user.id
             if(id != adminId) {
-                return next(new ForbiddenError(403, 'Forbidden!'))
+                return next(new ForbiddenError(403, 'Forbidden! ✖️'))
             }
             let photoName
             if (photo) {
@@ -88,7 +95,7 @@ class AdminService{
             await pool.query(`update admins set ${str} where id=$1`, [id])
             return {
                 status: 200,
-                message: 'Admin updated!'
+                message: 'Admin updated! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))

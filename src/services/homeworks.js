@@ -11,7 +11,7 @@ class HomeworkServices {
             let filename
             const excistHomework = await pool.query('select * from homeworks where lesson_id=$1', [lesson_id])
             if(excistHomework.rows.length) {
-                return next(new ConflictError(409, 'Homework already found in this lesson!'))
+                return next(new ConflictError(409, 'Homework already found in this lesson! 🔍'))
             }
             const permission = await pool.query(`
                 select * from lessons l     
@@ -20,7 +20,7 @@ class HomeworkServices {
                 where l.id=$1 and c.teacher_id=$2  
             `, [lesson_id, teacherId])
             if(!permission.rows.length) {
-                return next(new ForbiddenError(403, 'You cannot add homework to others lesson!'))
+                return next(new ForbiddenError(403, 'You cannot add homework to others lesson! ✖️'))
             }
             if(file) {
                 filename = Date.now() + path.extname(file.name)
@@ -34,7 +34,7 @@ class HomeworkServices {
             
             return {
                 status: 201,
-                message: 'Homework created!'
+                message: 'Homework created! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))
@@ -47,7 +47,7 @@ class HomeworkServices {
             if(!homework.rows.length){
                 return {
                     status: 200,
-                    message: 'Homeworks are empty!'
+                    message: 'Homeworks are empty! 🤷‍♂️'
                 }
             }
             return {
@@ -64,7 +64,7 @@ class HomeworkServices {
             const teacherId = req.user.id
             const permission = await pool.query('select h.id, h.task, h.file, l.name as lesson, s.name as section from homeworks h inner join lessons l on h.lesson_id=l.id inner join sections s on l.section_id=s.id inner join courses c on s.course_id = c.id inner join teachers t on c.teacher_id = t.id where c.teacher_id=$1', [teacherId])
             if(!permission.rows.length) {
-                return next(new NotFoundError(404, 'Homework not found with this teacher!'))
+                return next(new NotFoundError(404, 'Homework not found with this teacher! 🤷‍♂️'))
             }
             return {
                 status: 200,
@@ -81,10 +81,9 @@ class HomeworkServices {
             const { file } = req.files || {}
             const teacherId = req.user.id
             let filename
-            let link
             const excistHomework = await pool.query('select * from homeworks where id=$1', [id])
             if(!excistHomework.rows.length) {
-                return next(new NotFoundError(404, 'Homework not found with this id!'))
+                return next(new NotFoundError(404, 'Homework not found with this id! 🔍'))
             }
             const permission = await pool.query(`
                 select * from homeworks h 
@@ -95,22 +94,21 @@ class HomeworkServices {
                 where h.id=$1 and c.teacher_id=$2
             `, [id, teacherId])
             if(!permission.rows.length) {
-                return next(new ForbiddenError(403, 'You cannot update others homeworks!'))
+                return next(new ForbiddenError(403, 'You cannot update others homeworks! ✖️'))
             }
             if(file) {
                 filename = Date.now() + path.extname(file.name)
-                link = '/uploads/homeworks/' + filename
                 file.mv(path.join(process.cwd(), 'src', 'uploads', 'homeworks', filename), err => {
                 if(err) {
                     console.log(err)
                 }
             })
             }
-            await pool.query('update homeworks set task=coalesce($1, task), file=coalesce($2, file) where id=$3', [task, link, id])
+            await pool.query('update homeworks set task=coalesce($1, task), file=coalesce($2, file) where id=$3', [task, filename, id])
             
             return {
                 status: 200,
-                message: 'Homework updated!'
+                message: 'Homework updated! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))
@@ -123,7 +121,7 @@ class HomeworkServices {
             const teacherId = req.user.id
             const excistHomework = await pool.query('select * from homeworks where id=$1', [id])
             if(!excistHomework.rows.length) {
-                return next(new NotFoundError(404, 'Homework not found with this id!'))
+                return next(new NotFoundError(404, 'Homework not found with this id! 🔍'))
             }
             const permission = await pool.query(`
                 select * from homeworks h 
@@ -134,12 +132,12 @@ class HomeworkServices {
                 where h.id=$1 and c.teacher_id=$2
             `, [id, teacherId])
             if(!permission.rows.length) {
-                return next(new ForbiddenError(403, 'You cannot delete others homeworks!'))
+                return next(new ForbiddenError(403, 'You cannot delete others homeworks! ✖️'))
             }
             await pool.query('delete from homeworks where id=$1' , [id])
             return {
                 status: 200,
-                message: 'Homework deleted!'
+                message: 'Homework deleted! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))

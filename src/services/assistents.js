@@ -8,21 +8,25 @@ class AssistentServices {
             const { fullname, phone, course_id, password} = req.body
             let excistAdmin = await pool.query('select * from admins where phone=$1', [phone])
             if (excistAdmin.rows.length) {
-                return next(new ConflictError(409, 'User already founded with this phone!'))
+                return next(new ConflictError(409, 'User already founded with this phone! ✖️'))
             }
             let excistTeacher = await pool.query('select * from teachers where phone=$1', [phone])
             if (excistTeacher.rows.length) {
-                return next(new ConflictError(409, 'User already founded with this phone!'))
+                return next(new ConflictError(409, 'User already founded with this phone! ✖️'))
             }
             let excistAssistent = await pool.query('select * from assistents where phone=$1', [phone])
             if (excistAssistent.rows.length) {
-                return next(new ConflictError(409, 'User already founded with this phone!'))
+                return next(new ConflictError(409, 'User already founded with this phone! ✖️'))
+            }
+            let excistStudent = await pool.query('select * from students where phone=$1', [phone])
+            if(excistStudent.rows.length) {
+                return next(new ConflictError(409, 'User already founded with this phone! ✖️'))
             }
             const hashPassword = await argon.hash(password)
             await pool.query('insert into assistents(fullname, phone, course_id, password) values($1, $2, $3, $4)', [fullname, phone, course_id, hashPassword])
             return {
                 status: 201,
-                message: 'Assistent created!'
+                message: 'Assistent created! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))
@@ -33,9 +37,9 @@ class AssistentServices {
         try {
             let assistents = await pool.query('select a.id, a.fullname, a.phone, a.photo, a.course_id , a.status, a.created_at from assistents a')
             if (!assistents.rows.length) {
-                return next(new NotFoundError(404, 'Assistent empty!'))
+                return next(new NotFoundError(404, 'Assistents empty! 🤷‍♂️'))
             }
-            return {
+            return {    
                 status: 200,
                 data: assistents.rows
             }
@@ -49,12 +53,12 @@ class AssistentServices {
             const { id } = req.body 
             const assistent = await pool.query('select * from assistents where id=$1', [id])
             if(!assistent.rows.length) {
-                return next(new NotFoundError(404, 'Assistent not found with this id!'))
+                return next(new NotFoundError(404, 'Assistent not found with this id! 🔍'))
             }
             await pool.query('delete from assistents where id=$1', [id])
             return {
                 status: 200,
-                message: 'Assistent deleted!'
+                message: 'Assistent deleted! ✅'
             }
         } catch(error) {
             return next(new InternalServerError(500, error))
@@ -67,7 +71,7 @@ class AssistentServices {
             const { id, fullname, phone, password, course_id} = req.body || {}
             const assistent = await pool.query('select * from assistents where id=$1', [id])
             if(!assistent.rows.length) {
-                return next(new NotFoundError(404, 'Assistent not found with this id!'))
+                return next(new NotFoundError(404, 'Assistent not found with this id! 🔍'))
             }
             let photoName
             let hashPassword
@@ -96,10 +100,10 @@ class AssistentServices {
 
             return {
                 status: 200,
-                message: 'Assistent updated!'
+                message: 'Assistent updated! ✅'
             }
         } catch (error) {
-            
+            return next(new InternalServerError(500, error))
         }
     }
 }

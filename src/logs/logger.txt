@@ -133,3 +133,133 @@
         
             [12/7/2026, 10:26:55 AM_PUT_/api/v1/exams_Error_error: new row for relation "exams" violates check constraint "exams_correct_answer_check"]
         
+            [12/8/2026, 10:46:14 AM_GET_/api/v1/students/one_Error_TypeError: Cannot destructure property 'student_id' of 'req.body' as it is undefined.]
+        
+            [12/8/2026, 10:47:53 AM_GET_/api/v1/students/one_Error_TypeError: Cannot destructure property 'student_id' of 'req.body' as it is undefined.]
+        
+            [12/8/2026, 10:49:03 AM_GET_/api/v1/students/one_Error_TypeError: Cannot destructure property 'student_id' of 'req.body' as it is undefined.]
+        
+            [12/8/2026, 10:49:51 AM_DELETE_/api/v1/students_Error_TypeError: Cannot destructure property 'student_id' of 'req.body' as it is undefined.]
+        
+            [12/8/2026, 10:50:25 AM_DELETE_/api/v1/students_Error_TypeError: Cannot destructure property 'student_id' of 'req.body' as it is undefined.]
+        
+            [12/8/2026, 10:51:24 AM_GET_/api/v1/students/one_Error_error: column s.name does not exist]
+        
+            [12/8/2026, 10:51:38 AM_GET_/api/v1/students/one_Error_error: column "s.photo" must appear in the GROUP BY clause or be used in an aggregate function]
+        
+            [12/8/2026, 10:58:12 AM_GET_/api/v1/students/one_Error_error: missing FROM-clause entry for table "s"]
+        
+            [12/8/2026, 10:58:44 AM_GET_/api/v1/students/one_Error_error: column reference "id" is ambiguous]
+        
+            [12/8/2026, 12:17:54 PM_GET_/api/v1/students/one_Error_error: column "s.photo" must appear in the GROUP BY clause or be used in an aggregate function]
+        
+            [12/8/2026, 2:06:27 PM_POST_/api/v1/courses/buy_Error_TypeError [ERR_INVALID_ARG_TYPE]: The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received undefined]
+        
+            [12/8/2026, 2:08:50 PM_POST_/api/v1/courses/buy_Error_error: duplicate key value violates unique constraint "students_phone_key"]
+        
+            [12/8/2026, 2:13:55 PM_GET_/api/v1/courses_TypeError_next is not a function]
+        
+            [12/8/2026, 2:17:05 PM_POST_/api/v1/courses/buy_Error_error: duplicate key value violates unique constraint "students_phone_key"]
+        
+            [12/8/2026, 2:19:49 PM_POST_/api/v1/courses/buy_Error_TypeError: Cannot read properties of undefined (reading 'id')]
+        
+            [12/8/2026, 2:20:22 PM_POST_/api/v1/courses/buy_Error_TypeError: Cannot read properties of undefined (reading 'id')]
+        
+            [12/8/2026, 2:22:20 PM_POST_/api/v1/courses/buy_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/8/2026, 2:30:51 PM_POST_/api/v1/courses/buy_TypeError_next is not a function]
+        
+            [12/8/2026, 2:32:50 PM_POST_/api/v1/courses/buy_Error_TypeError: Cannot read properties of undefined (reading 'id')]
+        
+            [12/8/2026, 3:22:22 PM_POST_/api/v1/courses/buy_Error_TypeError: Cannot read properties of undefined (reading 'id')]
+        
+            [12/8/2026, 3:22:44 PM_POST_/api/v1/courses/buy_Error_TypeError: Cannot read properties of undefined (reading 'id')]
+        
+            [12/8/2026, 3:27:34 PM_POST_/api/v1/courses/buy_Error_TypeError: Cannot read properties of undefined (reading 'id')]
+        
+            [12/8/2026, 3:27:46 PM_POST_/api/v1/courses/buy_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/8/2026, 3:38:51 PM_POST_/api/v1/courses/buy_ReferenceError_InternalServerError is not defined]
+        
+            [12/8/2026, 3:39:50 PM_POST_/api/v1/courses/buy_Error_ReferenceError: JWT is not defined]
+        
+            [12/8/2026, 3:40:40 PM_POST_/api/v1/courses/buy_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/8/2026, 3:51:24 PM_GET_/api/v1/students/my/courses_Error_error: syntax error at or near "from"]
+        
+            [12/8/2026, 3:58:38 PM_GET_/api/v1/students/my/courses_Error_error: syntax error at or near ":"]
+        
+            [12/8/2026, 7:38:41 PM_POST_/api/v1/payments_Error_error: new row for relation "payments" violates check constraint "payments_type_check"]
+        
+            [12/8/2026, 7:44:55 PM_POST_/api/v1/payments_Error_Error: Query values must be an array]
+        
+            [12/8/2026, 8:21:22 PM_GET_/api/v1/payments_error_column p.created_at does not exist]
+        
+            [12/9/2026, 10:53:31 AM_GET_/api/v1/students_Error_error: unterminated quoted string at or near "'"]
+        
+            [12/9/2026, 10:53:55 AM_GET_/api/v1/students_Error_error: column "s.id" must appear in the GROUP BY clause or be used in an aggregate function]
+        
+            [12/9/2026, 10:55:06 AM_GET_/api/v1/students_Error_error: function json_agg(unknown, integer, unknown, character varying) does not exist]
+        
+            [12/9/2026, 11:09:58 AM_GET_/api/v1/courses/public_TypeError_Cannot destructure property 'catergory_id' of 'req.body' as it is undefined.]
+        
+            [12/9/2026, 11:10:13 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/9/2026, 11:10:23 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/9/2026, 11:11:11 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/9/2026, 11:11:25 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/9/2026, 11:11:26 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/9/2026, 11:11:43 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/9/2026, 11:12:23 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/9/2026, 11:13:44 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/9/2026, 11:15:32 AM_GET_/api/v1/courses/public/1_TypeError_next is not a function]
+        
+            [12/9/2026, 11:16:25 AM_GET_/api/v1/courses/public_TypeError_next is not a function]
+        
+            [12/9/2026, 11:16:56 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'body')]
+        
+            [12/9/2026, 11:17:12 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'body')]
+        
+            [12/9/2026, 11:17:17 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'body')]
+        
+            [12/9/2026, 11:17:26 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'body')]
+        
+            [12/9/2026, 11:17:40 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'body')]
+        
+            [12/9/2026, 11:18:18 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/9/2026, 11:18:40 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/9/2026, 11:18:48 AM_GET_/api/v1/courses/public_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/9/2026, 11:18:54 AM_GET_/api/v1/courses/public_TypeError_Cannot destructure property 'category_id' of 'req.body' as it is undefined.]
+        
+            [12/9/2026, 11:50:50 AM_GET_/api/v1/courses/one/public/1_Error_error: column "t.photo" must appear in the GROUP BY clause or be used in an aggregate function]
+        
+            [12/9/2026, 11:50:52 AM_GET_/api/v1/courses/one/public/2_Error_error: column "t.photo" must appear in the GROUP BY clause or be used in an aggregate function]
+        
+            [12/9/2026, 11:50:53 AM_GET_/api/v1/courses/one/public/3_Error_error: column "t.photo" must appear in the GROUP BY clause or be used in an aggregate function]
+        
+            [12/9/2026, 11:52:40 AM_GET_/api/v1/courses/one/public/s_Error_error: invalid input syntax for type integer: "s"]
+        
+            [12/9/2026, 11:52:42 AM_GET_/api/v1/courses/one/public/a_Error_error: invalid input syntax for type integer: "a"]
+        
+            [12/9/2026, 11:56:07 AM_GET_/api/v1/courses/one/public_Error_error: relation "lesson" does not exist]
+        
+            [12/9/2026, 11:56:17 AM_GET_/api/v1/courses/one/public_Error_error: aggregate function calls cannot be nested]
+        
+            [12/9/2026, 11:56:19 AM_GET_/api/v1/courses/one/public_Error_error: aggregate function calls cannot be nested]
+        
+            [12/9/2026, 11:57:33 AM_GET_/api/v1/courses/one/public_Error_error: aggregate function calls cannot be nested]
+        
+            [12/9/2026, 12:36:38 PM_GET_/api/v1/students/course_TypeError_Cannot read properties of undefined (reading 'status')]
+        
+            [12/9/2026, 12:36:59 PM_GET_/api/v1/students/course_TypeError_Cannot read properties of undefined (reading 'status')]
+        

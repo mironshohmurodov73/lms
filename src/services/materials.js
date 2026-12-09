@@ -29,7 +29,7 @@ class MaterialServices {
             })
             return {
                 status: 201,
-                message: 'Material created!'
+                message: 'Material created! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))
@@ -112,7 +112,7 @@ class MaterialServices {
             
             return {
                 status: 200,
-                message: 'Material updated!'
+                message: 'Material updated! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))
@@ -141,7 +141,7 @@ class MaterialServices {
             await pool.query('delete from materials where id=$1' , [id])
             return {
                 status: 200,
-                message: 'Material deleted!'
+                message: 'Material deleted! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))

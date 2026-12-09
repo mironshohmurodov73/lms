@@ -3,7 +3,7 @@ import { checkFile } from "../utils/admins-validation.js";
 import { teacherScheme } from "../utils/teachers-validation.js";
 import { assistentDataSchema, assistentSchema } from "../utils/assistents-validation.js";
 import { categorySchema } from "../utils/categories.js";
-import { courseDataSchema, courseSchema } from "../utils/courses-validation.js";
+import { buyCourse, buyTokenCourse, idSchema, courseDataSchema, courseSchema } from "../utils/courses-validation.js";
 import pool from "../config/db.js";
 import { createSection, updateSection } from "../utils/sections-validation.js";
 import { lessonSchema, lessonUpdateSchema } from "../utils/lessons-validation.js";
@@ -11,6 +11,11 @@ import { loginSchema } from "../utils/login-validation.js";
 import { materialIdSchema, materialSchema, updateMaterialSchema } from "../utils/materials-validation.js";
 import { homeworkIdSchema, homeworkSchema, updateHomeworkSchema } from "../utils/homeworks-validation.js";
 import { examIdSchema, examSchema, updateExamSchema } from "../utils/exams-validation.js";
+import { registerSchema } from "../utils/register-validation.js";
+import { studentIdSchema } from "../utils/students-validation.js";
+import { BadRequestError, InternalServerError } from "../utils/error.js";
+import JWT from 'jsonwebtoken'
+import { paymentSchema } from "../utils/payments-validation.js";
 export default {
     createAdmin: (req, res, next) => {
         const { error } = adminScheme.validate(req.body)
@@ -261,6 +266,22 @@ export default {
         next()
     },
 
+    checkCategoryId: (req, res, next) => {
+        const { category_id } = req.body || {}
+        if(category_id) {
+            const { error } = idSchema.validate(req.body)
+            if(error) {
+                return res.status(400).json({
+                    status: 400,
+                    message: error.message
+                })
+            }
+            next()
+        }else {
+            next()
+        }
+    },
+
     checkCoursesData: (req, res, next) =>{ 
         const { banner } = req.files
         const { error } = courseDataSchema.validate(req.body)
@@ -449,6 +470,81 @@ export default {
                 message: error.message
             })
         }
+        next()
+    },
+
+    register: (req, res, next) => {
+        const { error } = registerSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        next()
+    },
+
+    checkStudentId: (req, res, next) => {
+        const { error } = studentIdSchema.validate(req.body)
+        if(error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        next()
+    },
+
+    buyCourses: (req, res, next) => {
+        const { token } = req.headers
+        if(token) {
+            try {
+                const user = JWT.verify(token, process.env.SECRET_KEY)
+                req.user = user
+            } catch (error) {
+                if(error.name == 'JsonWebTokenError') {
+                    return next(new BadRequestError(400, error))
+                } else if (error.name == 'TokenExpiredError') {
+                    return next(new BadRequestError(400, 'Token Expired!'))
+                }
+                else {
+                    return next(new InternalServerError(500, error))
+                }
+            }
+
+
+            const { error } = buyTokenCourse.validate(req.body)
+
+            if (error) {
+                return res.status(400).json({
+                    status: 400,
+                    message: error.message
+                })
+            }
+
+            next()
+            
+        } else {
+            const { error } = buyCourse.validate(req.body)
+            if(error) {
+                return res.status(400).json({
+                    status: 400,
+                    message: error.message
+                })
+            }
+            next()
+        }
+    },
+
+    createPayment: (req, res, next) => {
+        const { error } = paymentSchema.validate(req.body)
+        if (error) {
+            return res.status(400).json({
+                status: 400,
+                message: error.message
+            })
+        }
+        next()
     }
 }
 

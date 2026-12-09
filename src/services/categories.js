@@ -6,12 +6,12 @@ class CategoryServices {
             const { name } = req.body
             const excistCategory = await pool.query('select * from categories where name=$1', [name])
             if (excistCategory.rows.length) {
-                return next(new ConflictError(409, 'Categories already founded with this name!'))
+                return next(new ConflictError(409, 'Categories already founded with this name! 🔍'))
             }
             await pool.query('insert into categories(name) values($1)', [name])
             return {
                 status: 201,
-                message: 'Category created!'
+                message: 'Category created! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))
@@ -22,7 +22,7 @@ class CategoryServices {
         try {
             let categories = await pool.query('select * from categories')
             if (!categories.rows.length) {
-                return next(new NotFoundError(404, 'Categories not found!'))
+                return next(new NotFoundError(404, 'Categories not found! 🔍'))
             }
             return {
                 status: 200,
@@ -40,7 +40,7 @@ class CategoryServices {
             await pool.query('update categories set name=$1 where id=$2', [name, id])
             return {
                 status: 200,
-                message: 'Category name updated!'
+                message: 'Category name updated! ✅'
             } 
         } catch(error) {
             return next(new InternalServerError(500, error))
@@ -53,7 +53,7 @@ class CategoryServices {
             await pool.query('delete from categories where id=$1', [id])
             return {
                 status: 200,
-                message: 'Category deleted!'
+                message: 'Category deleted! ✅'
             }
         } catch(error) {
             return next(new InternalServerError(500, error))

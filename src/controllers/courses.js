@@ -1,7 +1,12 @@
 import courseServices from "../services/courses.js"
 class CourseController {
     async getCourses(req, res, next) {
-        let resData = await courseServices.getCourses()
+        let resData = await courseServices.getCourses(req, next)
+        return res.status(resData.status).json(resData)
+    }
+
+    async getCoursesPublic(req, res, next) {
+        let resData = await courseServices.getCoursesPublic(req, next)
         return res.status(resData.status).json(resData)
     }
 
@@ -22,6 +27,16 @@ class CourseController {
 
     async updateCourse(req, res, next) {
         let resData = await courseServices.updateCourse(req, next)
+        return res.status(resData.status).json(resData)
+    }
+
+    async buyCourse(req, res, next) {
+        let resData = await courseServices.buyCourse(req, next)
+        return res.status(resData.status).json(resData)
+    }
+
+    async getOneCoursePublic(req, res, next) {
+        let resData = await courseServices.getOneCoursePublic(req, next)
         return res.status(resData.status).json(resData)
     }
 }

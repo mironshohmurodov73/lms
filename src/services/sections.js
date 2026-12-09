@@ -19,7 +19,7 @@ class SectionServices {
             await pool.query('insert into sections(course_id, name) values($1, $2)', [course_id, name])
             return {
                 status: 201,
-                message: 'Section created!'
+                message: 'Section created! ✅'
             }
         } catch(error) {
             return next(new InternalServerError(500, error))
@@ -71,7 +71,7 @@ class SectionServices {
             await pool.query('delete from sections where id=$1', [id])
             return {
                 status: 200,
-                message: 'Section deleted!'
+                message: 'Section deleted! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))
@@ -92,7 +92,7 @@ class SectionServices {
             await pool.query('update sections set name=$1 where id=$2', [name, id])
             return {
                 status: 200,
-                message: 'Section Updated!'
+                message: 'Section Updated! ✅'
             }
         } catch (error) {
             return next(new InternalServerError(500, error))
