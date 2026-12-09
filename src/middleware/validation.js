@@ -242,7 +242,7 @@ export default {
     },
 
     checkCourses: (req, res, next) => {
-        const { banner } = req.files
+        const { banner } = req.files || {}
         const { error } = courseSchema.validate(req.body)
         if(error) {
             return res.status(400).json({
@@ -283,7 +283,7 @@ export default {
     },
 
     checkCoursesData: (req, res, next) =>{ 
-        const { banner } = req.files
+        const { banner } = req.files || {}
         const { error } = courseDataSchema.validate(req.body)
         if(error) {
             return res.status(400).json({
@@ -302,7 +302,7 @@ export default {
     },
 
     checkAssistentData: (req, res, next) => {
-        const { photo } = req.files
+        const { photo } = req.files || {}
         const { error } = assistentDataSchema.validate(req.body)
         if(error) {
             return res.status(400).json({

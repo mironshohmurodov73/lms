@@ -2,7 +2,7 @@
 import pool from "../config/db.js"
 import argon from 'argon2'
 import path from 'path'
-import { ConflictError, ForbiddenError, InternalServerError } from "../utils/error.js"
+import { ConflictError, BadRequestError ,ForbiddenError, InternalServerError } from "../utils/error.js"
 class TeacherService {
     async createTeacher(req, next) {
         try {
@@ -81,7 +81,7 @@ class TeacherService {
     async updateTeacher(req, next) {
         try {
             const { id } = req.params
-            const { photo } = req.files
+            const { photo } = req.files || {}
             const { fullname, phone, password, experience, 
                 job, site, description, facebook, telegram, 
                 linkedIn, instagram, gitHub } = req.body || {}

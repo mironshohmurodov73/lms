@@ -1,7 +1,7 @@
 import pool from '../config/db.js'
 import argon from 'argon2'
 import path from 'path'
-import { ConflictError, ForbiddenError, InternalServerError, NotFoundError } from '../utils/error.js'
+import { ConflictError, BadRequestError ,ForbiddenError, InternalServerError, NotFoundError } from '../utils/error.js'
 class AdminService{
     async getAllAdmins(req, next) {
         try {
@@ -93,7 +93,8 @@ class AdminService{
                 phone=coalesce($2, phone),
                 password=coalesce($3, password),
                 photo=coalesce($4, photo)
-            `, [fullname, phone, hashPassword, photoName])
+                where id=$5
+            `, [fullname, phone, hashPassword, photoName, adminId])
             return {
                 status: 200,
                 message: 'Admin updated! ✅'

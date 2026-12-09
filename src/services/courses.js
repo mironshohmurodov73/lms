@@ -23,7 +23,7 @@ class CourseServices {
 
     async getCoursesPublic(req, next) {
         try {
-            const { category_id } = req.body 
+            const { category_id } = req.body  || {}
             console.log(category_id)
             if(!category_id) {
                 let courses = await pool.query('select c.name, c.banner, t.photo, t.fullname as teacher, c.description, c.cost from courses c inner join teachers t on c.teacher_id=t.id')
@@ -55,7 +55,7 @@ class CourseServices {
 
     async getOneCoursePublic(req, next) {
         try {
-            const { course_id } = req.body
+            const { course_id } = req.body || {}
             if(!course_id) {
                 return next(new BadRequestError(400, 'course_id is required! 🤚'))
             } 

@@ -5,7 +5,7 @@ class LessonServices {
     async createLesson(req, next) {
         try {
             const { section_id, name, description } = req.body
-            const { file } = req.files
+            const { file } = req.files || {}
             const teacherId = req.user.id
             const section = await pool.query('select * from sections where id=$1', [section_id])
             if(!section.rows.length) {

@@ -18,7 +18,7 @@ class CategoryServices {
         }
     }
 
-    async getCategories(next) {
+    async getCategories(req, next) {
         try {
             let categories = await pool.query('select * from categories')
             if (!categories.rows.length) {
